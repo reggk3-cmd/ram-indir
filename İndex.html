@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>google - ram indir - Microsoft Internet Explorer</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 11px;
+    background: #245EDC url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="%232165C9"/><stop offset="55%" stop-color="%236CA9F0"/><stop offset="56%" stop-color="%235B9B21"/><stop offset="100%" stop-color="%23337112"/></linearGradient></defs><rect width="100%" height="100%" fill="url(%23sky)"/></svg>') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Ana Internet Explorer Penceresi */
+  .ie-window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #ECE9D8;
+    border: 3px solid #0054E3;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    margin: 4px 6px 0 6px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+
+  /* Windows XP Başlık Çubuğu */
+  .title-bar {
+    height: 28px;
+    background: linear-gradient(to bottom, #0058EE 0%, #3593FF 4%, #288EFF 18%, #127DFF 44%, #0369FC 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px 0 6px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+    text-shadow: 1px 1px #0f1089;
+  }
+
+  .title-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .ie-icon {
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(circle, #5cc2ff, #0b5bc7);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: bold;
+    color: #fff;
+    font-size: 12px;
+    border: 1px solid #fff;
+  }
+
+  .window-controls {
+    display: flex;
+    gap: 2px;
+  }
+
+  .win-btn {
+    width: 21px;
+    height: 21px;
+    border-radius: 3px;
+    border: 1px solid #fff;
+    background: linear-gradient(to bottom, #3C8DF6, #1862D6);
+    color: #fff;
+    font-weight: bold;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .win-btn.close {
+    background: linear-gradient(to bottom, #E87B64, #C93C21);
+  }
+
+  /* Menü Çubuğu */
+  .menu-bar {
+    background: #ECE9D8;
+    border-bottom: 1px solid #D4D0C8;
+    padding: 2px 6px;
+    display: flex;
+    gap: 10px;
+    color: #000;
+  }
+
+  .menu-bar span:hover {
+    background: #316AC5;
+    color: #fff;
+  }
+
+  /* Araç Çubuğu */
+  .toolbar {
+    background: #ECE9D8;
+    border-bottom: 1px solid #D4D0C8;
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #000;
+  }
+
+  .tool-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .tool-btn:hover {
+    outline: 1px solid #808080;
+    background: #f5f3e9;
+  }
+
+  .circle-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .green-bg { background: linear-gradient(to bottom, #6CD653, #2E9B1B); border: 1px solid #1e6b10; }
+  .gray-bg { background: #ccc; border: 1px solid #999; color: #666; }
+
+  /* Adres Çubuğu */
+  .address-bar {
+    background: #ECE9D8;
+    border-bottom: 1px solid #999;
+    padding: 3px 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .address-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #7F9DB9;
+    padding: 2px 4px;
+    height: 22px;
+  }
+
+  .address-input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-family: Tahoma, sans-serif;
+    font-size: 11px;
+    color: #000;
+  }
+
+  .go-btn {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 1px 6px;
+  }
+
+  /* Sayfa İçeriği (2006 Google) */
+  .viewport {
+    flex: 1;
+    background: #fff;
+    overflow-y: auto;
+    padding: 12px 18px 40px 18px;
+    font-family: Arial, sans-serif;
+    color: #000;
+    user-select: text;
+  }
+
+  .google-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 10px;
+  }
+
+  .google-logo {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-top: 2px;
+    cursor: pointer;
+  }
+  .g-blue { color: #1945A6; }
+  .g-red { color: #D92B2B; }
+  .g-yellow { color: #EAB308; }
+  .g-green { color: #16A34A; }
+
+  .search-area {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .search-tabs {
+    font-size: 12px;
+    display: flex;
+    gap: 12px;
+  }
+  .search-tabs a {
+    color: #0000cc;
+    text-decoration: underline;
+  }
+  .search-tabs strong {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .search-box-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .search-input {
+    width: 340px;
+    padding: 3px 5px;
+    font-size: 14px;
+    border: 1px solid #7F9DB9;
+    font-family: Arial, sans-serif;
+  }
+
+  .google-btn {
+    padding: 2px 10px;
+    font-size: 13px;
+    background: #E1E1E1;
+    border: 1px solid #707070;
+    cursor: pointer;
+  }
+
+  .results-bar {
+    background: #E5ECF9;
+    border-top: 1px solid #3366CC;
+    padding: 3px 8px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .results-container {
+    max-width: 600px;
+  }
+
+  .result-item {
+    margin-bottom: 18px;
+  }
+
+  .result-title {
+    font-size: 16px;
+    color: #0000CC;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: normal;
+  }
+
+  .result-desc {
+    font-size: 13px;
+    color: #000;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+
+  .result-url {
+    font-size: 12px;
+    color: #008000;
+    margin-top: 2px;
+  }
+
+  .result-url a {
+    color: #7777CC;
+    text-decoration: underline;
+    margin-left: 6px;
+  }
+
+  /* Öne Çıkan Yeşil RAM İNDİR Butonu */
+  .download-banner {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ram-btn {
+    background: linear-gradient(to bottom, #7CD14B 0%, #44A822 100%);
+    border: 2px solid #2C7A13;
+    border-radius: 6px;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    font-weight: bold;
+    padding: 10px 22px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    text-shadow: 1px 1px 1px #1e5e0c;
+  }
+
+  .ram-btn:hover {
+    background: linear-gradient(to bottom, #8BE05A 0%, #4EB82A 100%);
+  }
+
+  .ram-btn:active {
+    transform: translateY(1px);
+  }
+
+  .download-note {
+    font-size: 11px;
+    color: #333;
+    max-width: 240px;
+    line-height: 1.3;
+  }
+
+  /* Alt Durum Çubuğu */
+  .status-bar {
+    height: 20px;
+    background: #ECE9D8;
+    border-top: 1px solid #B0ACA0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    font-size: 11px;
+    color: #000;
+  }
+
+  /* Windows XP Görev Çubuğu */
+  .taskbar {
+    height: 30px;
+    background: linear-gradient(to bottom, #245EDC 0%, #3F8CF3 9%, #245EDC 18%, #245EDC 92%, #1941A5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+  }
+
+  .taskbar-left {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .start-btn {
+    height: 100%;
+    background: linear-gradient(to bottom, #3C9A3C 0%, #52B852 10%, #389B38 50%, #247824 100%);
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border: none;
+    color: #fff;
+    font-family: Tahoma, sans-serif;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 0 18px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.3);
+    text-shadow: 1px 1px 1px #144d14;
+  }
+
+  .win-flag {
+    display: grid;
+    grid-template-columns: 6px 6px;
+    grid-gap: 1px;
+    transform: skewX(-10deg);
+  }
+  .f-red { background: #F25022; height: 6px; }
+  .f-green { background: #7FBA00; height: 6px; }
+  .f-blue { background: #00A4EF; height: 6px; }
+  .f-yellow { background: #FFB900; height: 6px; }
+
+  .task-item {
+    margin-left: 8px;
+    height: 22px;
+    background: #1B52B8;
+    border: 1px solid #133E91;
+    border-radius: 2px;
+    color: #fff;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    box-shadow: inset 1px 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .system-tray {
+    height: 100%;
+    background: linear-gradient(to bottom, #1290E8 0%, #0F8BE2 10%, #0C75C9 100%);
+    border-left: 1px solid #0C569B;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 11px;
+  }
+
+  /* MSN Messenger Bildirim Penceresi */
+  .msn-popup {
+    position: fixed;
+    bottom: 32px;
+    right: 10px;
+    width: 195px;
+    background: linear-gradient(to bottom, #D7E7F7 0%, #FFFFFF 40%, #D7E7F7 100%);
+    border: 1px solid #4A7BB0;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.35);
+    z-index: 99;
+    font-family: Tahoma, sans-serif;
+  }
+
+  .msn-header {
+    background: linear-gradient(to right, #316AC5, #69A0E8);
+    color: #fff;
+    padding: 3px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+  }
+
+  .msn-body {
+    padding: 8px;
+    font-size: 11px;
+    color: #003399;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* Sahte İndirme Penceresi (Modal) */
+  .download-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 390px;
+    background: #ECE9D8;
+    border: 3px solid #0054E3;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    box-shadow: 4px 4px 15px rgba(0,0,0,0.5);
+    z-index: 200;
+  }
+
+  .modal-body {
+    padding: 14px;
+    color: #000;
+    line-height: 1.5;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 18px;
+    background: #fff;
+    border: 1px solid #7F9DB9;
+    margin: 10px 0;
+    padding: 2px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: repeating-linear-gradient(
+      to right,
+      #22B122 0px,
+      #22B122 8px,
+      transparent 8px,
+      transparent 10px
+    );
+  }
+</style>
+</head>
+<body>
+
+  <!-- Ana Tarayıcı Penceresi -->
+  <div class="ie-window">
+    <div class="title-bar">
+      <div class="title-bar-left">
+        <div class="ie-icon">e</div>
+        <span>ram indir - Google'da Ara - Microsoft Internet Explorer</span>
+      </div>
+      <div class="window-controls">
+        <div class="win-btn">_</div>
+        <div class="win-btn">□</div>
+        <div class="win-btn close">X</div>
+      </div>
+    </div>
+
+    <div class="menu-bar">
+      <span>Dosya</span>
+      <span>Düzen</span>
+      <span>Görünüm</span>
+      <span>Sık Kullanılanlar</span>
+      <span>Araçlar</span>
+      <span>Yardım</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="tool-btn"><span class="circle-icon green-bg">←</span> Geri</div>
+      <div class="tool-btn"><span class="circle-icon gray-bg">→</span></div>
+      <div class="tool-btn">✕ Dur</div>
+      <div class="tool-btn">⟳ Yenile</div>
+      <div class="tool-btn">🏠 Giriş</div>
+      <div class="tool-btn">🔍 Ara</div>
+      <div class="tool-btn">⭐ Sık Kullanılanlar</div>
+    </div>
+
+    <div class="address-bar">
+      <span>Adres</span>
+      <div class="address-input-wrap">
+        <input type="text" class="address-input" value="http://www.google.com.tr/search?hl=tr&q=ram+indir+1gb+full">
+      </div>
+      <div class="go-btn">
+        <span class="circle-icon green-bg" style="width:16px;height:16px;font-size:10px;">→</span>
+        <span>Git</span>
+      </div>
+    </div>
+
+    <!-- 2006 Google Arama Sayfası -->
+    <div class="viewport">
+      <div class="google-header">
+        <div class="google-logo">
+          <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+        </div>
+        <div class="search-area">
+          <div class="search-tabs">
+            <strong>Web</strong>
+            <a href="#">Görseller</a>
+            <a href="#">Gruplar</a>
+            <a href="#">Haberler</a>
+            <a href="#">daha fazla »</a>
+          </div>
+          <div class="search-box-row">
+            <input type="text" class="search-input" value="ram indir 1gb ddr2 full">
+            <button class="google-btn">Ara</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <div><strong>Web</strong></div>
+        <div><strong>ram indir 1gb ddr2 full</strong> için <strong>1 - 10</strong> arası yaklaşık <strong>148.000</strong> sonuçtan (<strong>0,14</strong> saniye)</div>
+      </div>
+
+      <div class="results-container">
+        <div class="result-item">
+          <div class="result-title" onclick="openDownload()">DownloadMoreRAM.com - RAM İndirmek artık çok kolay!</div>
+          <div class="result-desc">Bilgisayarınız kasıyor mu? GTA San Andreas açılmıyor mu? Hemen <strong>1GB veya 2GB DDR2 RAM</strong> indirin, anında kurun ve oyunlarda performans artışı yaşayın. %100 Ücretsiz!</div>
+          <div class="result-url">www.downloadmoreram.com/ - 14k - <a href="#">Önbellek</a> - <a href="#">Benzer sayfalar</a></div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-title" onclick="openDownload()">Gezginler - Bedava RAM Arttırma Programı İndir (Türkçe)</div>
+          <div class="result-desc">RAM Booster Pro v2.4 - Tek tıkla bilgisayarınızın <strong>RAM</strong> hafızasını iki katına çıkarın. Windows XP uyumlu, kurulumsuz, virüssüz full sürüm...</div>
+          <div class="result-url">www.gezginler.net/indir/ram-arttirma.html - 28k - <a href="#">Önbellek</a></div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-title" onclick="openDownload()">RAM İndir 1GB DDR2 .exe - Tamindir</div>
+          <div class="result-desc">Dosya boyutu: 4.2 MB. İndirme sayısı: 842.190. <strong>RAM indir</strong> paketi sayesinde ekran kartı ve bellek sorununa kesin çözüm.</div>
+          <div class="result-url">www.tamindir.com/program/ram-indir-1gb-ddr2 - 19k - <a href="#">Önbellek</a></div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-title" onclick="openDownload()">RAM İNDİR (1024 MB) - Hızlı Download [FULL + CRACK]</div>
+          <div class="result-desc">RapidShare ve MegaUpload tek link! Aşağıdaki butona basarak 1024 MB DDR2 sanal bellek paketini hemen indirebilirsiniz.</div>
+          <div class="download-banner">
+            <button class="ram-btn" onclick="openDownload()">
+              <span>⬇</span> RAM İNDİR
+            </button>
+            <div class="download-note">
+              Dosya: <strong>1GB_DDR2_RAM_FULL.exe</strong><br>
+              Sürüm: 2006 Final (Türkçe)<br>
+              Boyut: 12.4 MB (56k Modem / ADSL Uyumlu)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span>Bitti</span>
+      <span>🌐 İnternet</span>
+    </div>
+  </div>
+
+  <!-- MSN Messenger Pop-up -->
+  <div class="msn-popup" id="msnPopup">
+    <div class="msn-header">
+      <span>MSN Messenger</span>
+      <span style="cursor:pointer;" onclick="document.getElementById('msnPopup').style.display='none'">x</span>
+    </div>
+    <div class="msn-body">
+      <strong>~*kRaL_EmRe*~</strong><br>
+      oturum açtı.<br>
+      <span style="font-size:10px;color:#555;">"cs 1.6 geln warmi?"</span>
+    </div>
+  </div>
+
+  <!-- Sahte Dosya İndirme Penceresi -->
+  <div class="download-modal" id="downloadModal">
+    <div class="title-bar">
+      <div class="title-bar-left">
+        <span>1GB_DDR2_RAM_FULL.exe Yükleniyor...</span>
+      </div>
+      <div class="window-controls">
+        <div class="win-btn close" onclick="closeDownload()">X</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div><strong>Kaydediliyor:</strong> 1GB_DDR2_RAM_FULL.exe (www.downloadmoreram.com)</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div id="downloadStatus">Tahmini süre: 3 saat 42 dakika (54 KB/sn)</div>
+      <div style="text-align:right; margin-top:12px;">
+        <button class="google-btn" onclick="closeDownload()">İptal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Windows XP Görev Çubuğu -->
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button class="start-btn">
+        <div class="win-flag">
+          <div class="f-red"></div><div class="f-green"></div>
+          <div class="f-blue"></div><div class="f-yellow"></div>
+        </div>
+        Başlat
+      </button>
+      <div class="task-item">
+        <div class="ie-icon" style="width:14px;height:14px;font-size:10px;">e</div>
+        <span>ram indir - Google'da Ara...</span>
+      </div>
+    </div>
+    <div class="system-tray">
+      <span>🔊</span>
+      <span>22:14</span>
+    </div>
+  </div>
+
+<script>
+  let timer;
+  function openDownload() {
+    const modal = document.getElementById('downloadModal');
+    const bar = document.getElementById('progressBar');
+    const status = document.getElementById('downloadStatus');
+    modal.style.display = 'block';
+    bar.style.width = '0%';
+    let progress = 0;
+
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (progress < 99) {
+        progress += Math.floor(Math.random() * 8) + 2;
+        if (progress > 99) progress = 99;
+        bar.style.width = progress + '%';
+        status.textContent = `Tamamlandı: %${progress} — Hız: 52.4 KB/sn`;
+      } else {
+        clearInterval(timer);
+        status.textContent = 'Tamamlandı: %99 — Bağlantı zaman aşımına uğradı!';
+      }
+    }, 300);
+  }
+
+  function closeDownload() {
+    clearInterval(timer);
+    document.getElementById('downloadModal').style.display = 'none';
+  }
+</script>
+</body>
+</html>
